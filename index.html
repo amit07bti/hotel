@@ -1,0 +1,436 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BulkBook - Airbnb-style Hotel Booking</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Header / Navigation -->
+    <header class="header">
+        <nav class="navbar">
+            <a href="index.html" class="logo">
+                <i class="fas fa-building"></i>
+                <span>BulkBook</span>
+            </a>
+            
+            <div class="search-bar">
+                <div class="search-item">
+                    <span>Location</span>
+                    <input type="text" placeholder="Where to?" id="location-search">
+                </div>
+                <div class="search-item">
+                    <span>Check in</span>
+                    <input type="date" id="checkin-date">
+                </div>
+                <div class="search-item">
+                    <span>Check out</span>
+                    <input type="date" id="checkout-date">
+                </div>
+                <div class="search-item">
+                    <span>Rooms</span>
+                    <div class="room-counter">
+                        <button class="counter-btn minus">-</button>
+                        <span id="room-count">1</span>
+                        <button class="counter-btn plus">+</button>
+                    </div>
+                </div>
+                <button class="search-btn" id="search-hotels">
+                    <i class="fas fa-search"></i>
+                    <span>Search</span>
+                </button>
+            </div>
+            
+            <div class="user-menu">
+                <a href="#" class="host-btn">Become a Host</a>
+                <div class="language">
+                    <i class="fas fa-globe"></i>
+                </div>
+                <div class="user-profile">
+                    <i class="fas fa-bars"></i>
+                    <i class="fas fa-user-circle"></i>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        <!-- Hero Section -->
+        <section class="hero">
+            <div class="hero-content">
+                <h1>Book Multiple Rooms, Get Bigger Discounts</h1>
+                <p>Special rates for corporate teams, weddings, events, and group travel</p>
+                <div class="hero-stats">
+                    <div class="stat">
+                        <h3>500+</h3>
+                        <p>Hotels Partnered</p>
+                    </div>
+                    <div class="stat">
+                        <h3>20-50%</h3>
+                        <p>Bulk Discounts</p>
+                    </div>
+                    <div class="stat">
+                        <h3>24/7</h3>
+                        <p>Customer Support</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Discount Tiers Section -->
+        <section class="discount-tiers">
+            <h2>How Bulk Discounts Work</h2>
+            <div class="tiers-container">
+                <div class="tier-card">
+                    <div class="tier-header" style="background: #e3f2fd;">
+                        <h3>5-9 Rooms</h3>
+                        <div class="discount-badge">5% OFF</div>
+                    </div>
+                    <div class="tier-body">
+                        <p><i class="fas fa-check-circle"></i> Perfect for small teams</p>
+                        <p><i class="fas fa-check-circle"></i> Early check-in priority</p>
+                        <p><i class="fas fa-check-circle"></i> Free cancellation</p>
+                    </div>
+                </div>
+                
+                <div class="tier-card">
+                    <div class="tier-header" style="background: #e8f5e9;">
+                        <h3>10-19 Rooms</h3>
+                        <div class="discount-badge">10% OFF</div>
+                    </div>
+                    <div class="tier-body">
+                        <p><i class="fas fa-check-circle"></i> Best for corporate offsites</p>
+                        <p><i class="fas fa-check-circle"></i> Meeting room access</p>
+                        <p><i class="fas fa-check-circle"></i> Dedicated coordinator</p>
+                    </div>
+                </div>
+                
+                <div class="tier-card featured">
+                    <div class="tier-header" style="background: #fff3e0;">
+                        <h3>20+ Rooms</h3>
+                        <div class="discount-badge">20% OFF</div>
+                    </div>
+                    <div class="tier-body">
+                        <p><i class="fas fa-check-circle"></i> Ideal for weddings & events</p>
+                        <p><i class="fas fa-check-circle"></i> Custom meal packages</p>
+                        <p><i class="fas fa-check-circle"></i> Transport arrangement</p>
+                        <p><i class="fas fa-check-circle"></i> Event space discount</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Hotel Listings -->
+        <section class="hotel-listings">
+            <div class="section-header">
+                <h2>Featured Hotels with Bulk Deals</h2>
+                <div class="filters">
+                    <button class="filter-btn active">All</button>
+                    <button class="filter-btn">5-star</button>
+                    <button class="filter-btn">4-star</button>
+                    <button class="filter-btn">Resorts</button>
+                    <button class="filter-btn">Budget</button>
+                </div>
+            </div>
+            
+            <div class="hotels-grid" id="hotels-container">
+                <!-- Hotels will be loaded here by JavaScript -->
+            </div>
+            
+            <div class="load-more">
+                <button id="load-more-btn">Show More Hotels</button>
+            </div>
+        </section>
+
+        <!-- Bulk Calculator -->
+        <section class="calculator-section">
+            <div class="calculator-card">
+                <div class="calc-header">
+                    <h2><i class="fas fa-calculator"></i> Calculate Your Savings</h2>
+                    <p>See how much you save with bulk booking</p>
+                </div>
+                
+                <div class="calc-body">
+                    <div class="calc-inputs">
+                        <div class="input-group">
+                            <label for="calc-rooms">Number of Rooms</label>
+                            <div class="range-container">
+                                <input type="range" id="calc-rooms" min="1" max="50" value="1">
+                                <span id="calc-room-display">1 room</span>
+                            </div>
+                            <div class="room-markers">
+                                <span>1</span>
+                                <span>10</span>
+                                <span>20</span>
+                                <span>30</span>
+                                <span>40</span>
+                                <span>50</span>
+                            </div>
+                        </div>
+                        
+                        <div class="input-group">
+                            <label for="calc-price">Price per Room (₹)</label>
+                            <input type="number" id="calc-price" min="1000" max="20000" value="3000">
+                        </div>
+                        
+                        <div class="input-group">
+                            <label for="calc-nights">Number of Nights</label>
+                            <select id="calc-nights">
+                                <option value="1">1 night</option>
+                                <option value="2">2 nights</option>
+                                <option value="3" selected>3 nights</option>
+                                <option value="4">4 nights</option>
+                                <option value="5">5 nights</option>
+                                <option value="7">7 nights</option>
+                                <option value="10">10+ nights</option>
+                            </select>
+                        </div>
+                    </div>
+                    
+                    <div class="calc-results">
+                        <div class="result-card">
+                            <h3>Your Discount</h3>
+                            <div class="discount-display" id="discount-display">
+                                <span>0%</span>
+                            </div>
+                        </div>
+                        
+                        <div class="result-card">
+                            <h3>Original Price</h3>
+                            <div class="price-display">
+                                <span class="currency">₹</span>
+                                <span id="original-total">0</span>
+                            </div>
+                        </div>
+                        
+                        <div class="result-card">
+                            <h3>Discounted Price</h3>
+                            <div class="price-display discounted">
+                                <span class="currency">₹</span>
+                                <span id="discounted-total">0</span>
+                            </div>
+                        </div>
+                        
+                        <div class="result-card">
+                            <h3>You Save</h3>
+                            <div class="price-display save">
+                                <span class="currency">₹</span>
+                                <span id="total-savings">0</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- How It Works -->
+        <section class="how-it-works">
+            <h2>How Bulk Booking Works</h2>
+            <div class="steps">
+                <div class="step">
+                    <div class="step-icon">
+                        <i class="fas fa-search"></i>
+                        <div class="step-number">1</div>
+                    </div>
+                    <h3>Search Hotels</h3>
+                    <p>Enter dates, location, and number of rooms needed</p>
+                </div>
+                
+                <div class="step">
+                    <div class="step-icon">
+                        <i class="fas fa-percentage"></i>
+                        <div class="step-number">2</div>
+                    </div>
+                    <h3>See Instant Discount</h3>
+                    <p>Discount automatically applied based on room count</p>
+                </div>
+                
+                <div class="step">
+                    <div class="step-icon">
+                        <i class="fas fa-calendar-check"></i>
+                        <div class="step-number">3</div>
+                    </div>
+                    <h3>Book & Confirm</h3>
+                    <p>Secure payment with instant confirmation</p>
+                </div>
+                
+                <div class="step">
+                    <div class="step-icon">
+                        <i class="fas fa-concierge-bell"></i>
+                        <div class="step-number">4</div>
+                    </div>
+                    <h3>Enjoy Your Stay</h3>
+                    <p>Get VIP treatment with group benefits</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Testimonials -->
+        <section class="testimonials">
+            <h2>What Our Customers Say</h2>
+            <div class="testimonial-cards">
+                <div class="testimonial-card">
+                    <div class="rating">
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                    </div>
+                    <p>"Booked 15 rooms for our company retreat. Got 10% discount and excellent service!"</p>
+                    <div class="user">
+                        <img src="https://randomuser.me/api/portraits/men/32.jpg" alt="User">
+                        <div>
+                            <h4>Rajesh Kumar</h4>
+                            <span>Corporate Manager</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="testimonial-card">
+                    <div class="rating">
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star-half-alt"></i>
+                    </div>
+                    <p>"Perfect for our wedding guests! Booked 25 rooms with 20% discount. Highly recommended!"</p>
+                    <div class="user">
+                        <img src="https://randomuser.me/api/portraits/women/44.jpg" alt="User">
+                        <div>
+                            <h4>Priya Sharma</h4>
+                            <span>Wedding Planner</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="testimonial-card">
+                    <div class="rating">
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                    </div>
+                    <p>"As a travel agent, bulk booking feature saves me hours of negotiation. Great platform!"</p>
+                    <div class="user">
+                        <img src="https://randomuser.me/api/portraits/men/65.jpg" alt="User">
+                        <div>
+                            <h4>Arun Mehta</h4>
+                            <span>Travel Agent</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-content">
+            <div class="footer-section">
+                <h3><i class="fas fa-building"></i> BulkBook</h3>
+                <p>Your trusted partner for group hotel bookings with exclusive bulk discounts.</p>
+                <div class="social-icons">
+                    <a href="#"><i class="fab fa-facebook"></i></a>
+                    <a href="#"><i class="fab fa-twitter"></i></a>
+                    <a href="#"><i class="fab fa-instagram"></i></a>
+                    <a href="#"><i class="fab fa-linkedin"></i></a>
+                </div>
+            </div>
+            
+            <div class="footer-section">
+                <h4>For Guests</h4>
+                <ul>
+                    <li><a href="#">Book Hotels</a></li>
+                    <li><a href="#">Bulk Discounts</a></li>
+                    <li><a href="#">Group Travel</a></li>
+                    <li><a href="#">Corporate Booking</a></li>
+                    <li><a href="#">Wedding Packages</a></li>
+                </ul>
+            </div>
+            
+            <div class="footer-section">
+                <h4>For Hotels</h4>
+                <ul>
+                    <li><a href="#">Partner with Us</a></li>
+                    <li><a href="#">Hotel Dashboard</a></li>
+                    <li><a href="#">Revenue Management</a></li>
+                    <li><a href="#">Bulk Booking Tools</a></li>
+                    <li><a href="#">Support Center</a></li>
+                </ul>
+            </div>
+            
+            <div class="footer-section">
+                <h4>Contact Us</h4>
+                <ul>
+                    <li><i class="fas fa-phone"></i> +91 1800-123-4567</li>
+                    <li><i class="fas fa-envelope"></i> support@bulkbook.com</li>
+                    <li><i class="fas fa-map-marker-alt"></i> Mumbai, India</li>
+                </ul>
+            </div>
+        </div>
+        
+        <div class="footer-bottom">
+            <p>&copy; 2024 BulkBook. All rights reserved. | <a href="#">Privacy Policy</a> | <a href="#">Terms of Service</a></p>
+        </div>
+    </footer>
+
+    <!-- Booking Modal -->
+    <div class="modal" id="booking-modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Book Hotel</h2>
+                <button class="close-modal">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div id="modal-hotel-details"></div>
+                <form id="booking-form">
+                    <div class="form-group">
+                        <label>Number of Rooms</label>
+                        <div class="room-selector">
+                            <button type="button" class="room-btn minus">-</button>
+                            <span id="selected-rooms">1</span>
+                            <button type="button" class="room-btn plus">+</button>
+                        </div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label>Check-in Date</label>
+                        <input type="date" id="modal-checkin" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label>Check-out Date</label>
+                        <input type="date" id="modal-checkout" required>
+                    </div>
+                    
+                    <div class="price-summary">
+                        <div class="price-row">
+                            <span>Base Price (₹<span id="base-price">0</span> × <span id="modal-room-count">1</span> rooms)</span>
+                            <span>₹<span id="subtotal">0</span></span>
+                        </div>
+                        <div class="price-row discount">
+                            <span>Bulk Discount (<span id="modal-discount">0</span>%)</span>
+                            <span>-₹<span id="discount-amount">0</span></span>
+                        </div>
+                        <div class="price-row total">
+                            <span>Total Amount</span>
+                            <span>₹<span id="modal-total">0</span></span>
+                        </div>
+                    </div>
+                    
+                    <button type="submit" class="book-now-btn">Confirm Booking</button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
